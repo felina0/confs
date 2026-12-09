@@ -4,7 +4,7 @@ set START_TIME (date +%s.%N)
 # Dependencies for fzf plugin are: fzf, fd, optional bat
 
 function debug
-  status is-interactive && [ "$PWD" = "$HOME" ] && echo "$FISH_LOGO $(date +%s.%N) $argv"
+  false && status is-interactive && [ "$PWD" = "$HOME" ] && echo "$FISH_LOGO $(date +%s.%N) $argv"
 end
 
 function addpaths --argument-names 'path' --description "Add binary to $PATH"
@@ -78,10 +78,19 @@ abbr k kubectl
 abbr kg 'kubectl get'
 abbr kgp 'kubectl get pods'
 abbr kd 'kubectl describe'
-abbr kl stern  # Kubectl logs
+abbr kl 'kubectl logs'
 abbr kex 'kubectl exec'
 abbr kpf 'kubectl port-forward'
 abbr krr 'correct-kubernetes-cluster.sh && kubectl rollout restart'
+
+abbr ak aws-kubectl
+abbr akg 'aws-kubectl get'
+abbr akgp 'aws-kubectl get pods'
+abbr akd 'aws-kubectl describe'
+abbr akl 'aws-kubectl logs'
+abbr akex 'aws-kubectl exec'
+abbr akpf 'aws-kubectl port-forward'
+abbr akrr 'correct-aws-kubernetes-cluster.sh && kubectl rollout restart'
 
 abbr app 'cd ~/pf && cd ~/pf/driver_experience'
 abbr aiv2 'cd ~/pf && cd ~/pf/powerflex_edge_asset_interface_v2'
@@ -158,6 +167,10 @@ end
 function dmake --wraps make --description "dmake --wraps make devcontainer exec make"
   devcontainer up && \
   devcontainer exec make $argv
+end
+
+function aws-kubectl --wraps 'KUBECONFIG=$HOME/.kube/powerflex-core-dev-us-west-2-powerflex-core-dev.yaml kubectl' --description "aws-kubectl --wraps kubectl"
+  $HOME/pf/powerflex_core_aws_infra/dev-access/aws-kubectl $argv
 end
 
 set_global CUSTOM_CURL_WRAPPER (command -v curl_device_manager.sh)

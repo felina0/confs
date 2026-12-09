@@ -226,7 +226,7 @@ function set_title(fname)
     -- ruh roh printf input sanitization
     local full_title = 'vis ' ..
       run_command('projectname.sh') ..
-      ' ' .. (fname and fname:gsub("(%%)", "%%%%") or fname) ..
+      ' ' .. (fname and fname:gsub("(%%)", "%%%%") or fname or '') ..
       ' ' .. run_command('echo $(hostname)')
 
     vis:command(string.format(":!printf '\\033]0;%s\\007'", full_title))

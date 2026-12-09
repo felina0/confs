@@ -3,6 +3,10 @@ set -x
 
 # This downloads some configs from Omni/Sidero for dev/stg/prd
 
+# Get $HOME/.kube/powerflex-core-dev-us-west-2-powerflex-core-dev.yaml
+aws sso login --profile powerflex-core-dev
+aws sts get-caller-identity --profile powerflex-core-dev
+
 cd ~/.kube/
 omnictl config context dev
 generate_kubeconfigs.sh '0007-05|0007-73|3030|0007-311'
