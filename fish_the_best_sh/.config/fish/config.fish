@@ -194,8 +194,6 @@ debug Set fzf options
 if status is-interactive
   [ -n "$DISPLAY" ] && xset r rate 180 80
   debug Set keyboard rate
-  [ -n "$DISPLAY" ] && max-mic.sh 2>&1 >/dev/null &
-  debug Set audio
 
   function fish_user_key_bindings
     # ctrl-p to find files with fzf, ctrl-f to autocomplete a command with fish

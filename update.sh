@@ -293,6 +293,10 @@ copy_confs_for LLMs_in_a_woke_way bin/ollama.sh bin/ollama-setup.sh bin/ollama-f
 
 # Good startup command: kitty -e bash -c 'backup.sh ; fish'
 copy_confs_for xfce4_and_xubuntu \
+    .config/wireplumber/wireplumber.conf.d/50-bt-a2dp-only.conf \
+    .config/wireplumber/wireplumber.conf.d/51-dmic-front-pair.conf \
+    .config/pipewire/pipewire.conf.d/60-dmic-clean.conf \
+    .config/pipewire/pipewire-pulse.conf.d/pipewire-pulse-rules.conf \
     .xscreensaver \
     .config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml \
     .config/autostart/caffeine-ng.desktop \
