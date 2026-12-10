@@ -1,0 +1,351 @@
+{
+    (
+        modifiers: [
+            Super,
+            Ctrl,
+        ],
+        key: "l",
+    ): Disable,
+    (
+        modifiers: [
+            Super,
+        ],
+        key: "t",
+    ): Disable,
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "Down",
+    ): PreviousWorkspace,
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "Up",
+    ): NextWorkspace,
+    (
+        modifiers: [
+            Super,
+        ],
+        key: "n",
+        description: Some("firefox"),
+    ): Spawn("firefox"),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "t",
+        description: Some("kitty"),
+    ): Spawn("kitty"),
+    (
+        modifiers: [
+            Super,
+        ],
+        key: "d",
+        description: Some("launcher.sh"),
+    ): Spawn("launcher.sh"),
+    (
+        modifiers: [
+            Alt,
+        ],
+        key: "F2",
+        description: Some("launcher.sh run"),
+    ): Spawn("launcher.sh run"),
+    (
+        modifiers: [
+            Alt,
+        ],
+        key: "F3",
+        description: Some("launcher.sh drun"),
+    ): Spawn("launcher.sh drun"),
+    (
+        modifiers: [
+            Alt,
+        ],
+        key: "F1",
+    ): System(AppLibrary),
+    (
+        modifiers: [
+            Super,
+        ],
+        key: "f",
+        description: Some("launcher.sh filebrowser"),
+    ): Spawn("launcher.sh filebrowser"),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "Delete",
+    ): System(LockScreen),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "f",
+    ): System(HomeFolder),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "p",
+        description: Some("cosmic-settings displays"),
+    ): Spawn("cosmic-settings displays"),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "m",
+        description: Some("kitty htop"),
+    ): Spawn("kitty htop"),
+    (
+        modifiers: [
+        ],
+        key: "Print",
+        description: Some("cosmic-screenshot --interactive=false"),
+    ): Spawn("cosmic-screenshot --interactive=false"),
+    (
+        modifiers: [
+            Shift,
+        ],
+        key: "Print",
+    ): System(Screenshot),
+    (
+        modifiers: [
+            Ctrl,
+            Shift,
+        ],
+        key: "Print",
+    ): System(Screenshot),
+    (
+        modifiers: [
+            Alt,
+        ],
+        key: "F6",
+    ): ToggleSticky,
+    (
+        modifiers: [
+            Alt,
+        ],
+        key: "F8",
+    ): Resizing(Outwards),
+    (
+        modifiers: [
+            Alt,
+        ],
+        key: "F9",
+    ): Minimize,
+    (
+        modifiers: [
+            Alt,
+        ],
+        key: "F10",
+    ): Maximize,
+    (
+        modifiers: [
+        ],
+        key: "F11",
+    ): Fullscreen,
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F1",
+    ): Workspace(1),
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F2",
+    ): Workspace(2),
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F3",
+    ): Workspace(3),
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F4",
+    ): Workspace(4),
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F5",
+    ): Workspace(5),
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F6",
+    ): Workspace(6),
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F7",
+    ): Workspace(7),
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F8",
+    ): Workspace(8),
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F9",
+    ): Workspace(9),
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F10",
+    ): Workspace(10),
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F11",
+    ): Workspace(11),
+    (
+        modifiers: [
+            Ctrl,
+        ],
+        key: "F12",
+    ): Workspace(12),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "KP_1",
+    ): SendToWorkspace(1),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "KP_2",
+    ): SendToWorkspace(2),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "KP_3",
+    ): SendToWorkspace(3),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "KP_4",
+    ): SendToWorkspace(4),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "KP_5",
+    ): SendToWorkspace(5),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "KP_6",
+    ): SendToWorkspace(6),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "KP_7",
+    ): SendToWorkspace(7),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "KP_8",
+    ): SendToWorkspace(8),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "KP_9",
+    ): SendToWorkspace(9),
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "Left",
+    ): PreviousWorkspace,
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "Right",
+    ): NextWorkspace,
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "Home",
+    ): SendToPreviousWorkspace,
+    (
+        modifiers: [
+            Ctrl,
+            Alt,
+        ],
+        key: "End",
+    ): SendToNextWorkspace,
+    (
+        modifiers: [
+            Ctrl,
+            Shift,
+            Alt,
+        ],
+        key: "Left",
+    ): MoveToPreviousWorkspace,
+    (
+        modifiers: [
+            Ctrl,
+            Shift,
+            Alt,
+        ],
+        key: "Right",
+    ): MoveToNextWorkspace,
+    (
+        modifiers: [
+            Ctrl,
+            Shift,
+            Alt,
+        ],
+        key: "Down",
+    ): MoveToPreviousWorkspace,
+    (
+        modifiers: [
+            Ctrl,
+            Shift,
+            Alt,
+        ],
+        key: "Up",
+    ): MoveToNextWorkspace,
+}

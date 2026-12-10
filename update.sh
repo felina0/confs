@@ -304,6 +304,10 @@ copy_confs_for xfce4_and_xubuntu \
 
 copy_confs_for discord .config/config/settings.json
 
+copy_confs_for popos_cosmic \
+  .config/cosmic/com.system76.CosmicSettings.Shortcuts/ \
+  .config/cosmic/com.system76.CosmicComp/
+
 copy_confs_for Zed_text_editor .config/zed/settings.json .config/zed/keymap.json
 
 # TODO copy to Code - OSS config too, symlink like my vim/nvim configs
