@@ -20,5 +20,83 @@
   },
   "theme": "dark-daltonized",
   "agentPushNotifEnabled": true,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "permissions": {
+    "additionalDirectories": [
+      "~/src",
+      "~/pf"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.gnupg*/**)",
+      "Read(~/.password-store*/**)",
+      "Read(~/sync/**)",
+      "Read(~/Dropbox/**)",
+      "Read(//**/*tlatlapolom*)",
+      "Read(//**/*tlatlapolom*/**)",
+      "Bash(sudo *)",
+      "Bash(pacman -S*)",
+      "Bash(pacman -R*)",
+      "Bash(pacman -U*)",
+      "Bash(yay *)",
+      "Bash(pamac *)",
+      "Bash(pip install *)",
+      "Bash(pip3 install *)",
+      "Bash(python -m pip install *)",
+      "Bash(python3 -m pip install *)",
+      "Bash(uv pip install *)",
+      "Bash(uv add *)",
+      "Bash(uv tool install *)",
+      "Bash(pipx install *)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npm uninstall *)",
+      "Bash(pnpm add *)",
+      "Bash(yarn add *)",
+      "Bash(cargo install *)",
+      "Bash(go install *)",
+      "Bash(gem install *)",
+      "Bash(rustup *)"
+    ],
+    "ask": [
+      "Edit(~/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/trim-output.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/vale-written.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/vale-reply.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
 }

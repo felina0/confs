@@ -16,3 +16,5 @@ fi
 if command -v backup-$(hostname).sh; then
     backup-$(hostname).sh
 fi
+
+[ -f $HOME/.claude/CLAUDE.md ] && cp $HOME/.claude/CLAUDE.md $HOME/sync/global-CLAUDE.bak.md

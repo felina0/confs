@@ -225,7 +225,9 @@ copy_confs_for utils \
   bin/notification-sound.sh \
   bin/dropbox-status.sh \
   bin/speedtest-info.sh \
+  bin/mem-and-cpu.sh \
   bin/mem.sh \
+  bin/pow.sh \
   bin/cpu.sh \
   bin/splitter.sh \
   twin-city-time.sh \
