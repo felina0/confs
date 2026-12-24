@@ -192,7 +192,7 @@ set fzf_fd_opts --hidden --exclude=.git  # list hidden files when searching with
 debug Set fzf options
 
 if status is-interactive
-  [ -n "$DISPLAY" ] && xset r rate 180 80
+  command -v xset && [ -n "$DISPLAY" ] && xset r rate 180 80
   debug Set keyboard rate
 
   function fish_user_key_bindings

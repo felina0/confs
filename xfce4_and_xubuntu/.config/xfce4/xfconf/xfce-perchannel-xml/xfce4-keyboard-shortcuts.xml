@@ -53,7 +53,6 @@
       <property name="Print" type="string" value="xfce4-screenshooter -fd 1"/>
       <property name="&lt;Shift&gt;Print" type="string" value="xfce4-screenshooter -wd 1"/>
       <property name="&lt;Primary&gt;&lt;Shift&gt;Print" type="string" value="xfce4-screenshooter -r"/>
-      <property name="&lt;Alt&gt;F1" type="string" value="xfce4-popup-whiskermenu"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;t" type="string" value="kitty"/>
       <property name="&lt;Shift&gt;&lt;Super&gt;d" type="string" value="passmenu"/>
       <property name="&lt;Super&gt;n" type="string" value="firefox"/>
@@ -64,6 +63,7 @@
       <property name="&lt;Super&gt;z" type="string" value="zeditor"/>
       <property name="&lt;Super&gt;f" type="string" value="launcher.sh recursivebrowser &quot;&quot;"/>
       <property name="Search" type="string" value="launcher.sh"/>
+      <property name="Super_R" type="string" value="xfce4-popup-whiskermenu"/>
     </property>
   </property>
   <property name="xfwm4" type="empty">
