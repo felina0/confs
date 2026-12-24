@@ -188,7 +188,7 @@ end
 set_global FZF_DEFAULT_COMMAND 'ag -l --path-to-ignore .gitignore --nocolor --hidden -g ""'
 set_global FZF_CTRL_T_COMMAND "$FZF_DEFAULT_COMMAND"
 set_global FZF_DEFAULT_OPTS "--preview-window border-none"
-command -v image-preview.sh > /dev/null && set_global fzf_preview_file_cmd cat || set_global fzf_preview_file_cmd image-preview.sh
+command -v vat > /dev/null && set_global fzf_preview_file_cmd cat || set_global fzf_preview_file_cmd vat
 set fzf_fd_opts --hidden --exclude=.git  # list hidden files when searching with ctrl-p
 debug Set fzf options
 
