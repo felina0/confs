@@ -1,7 +1,6 @@
--- ROGUH's vis configuration
+-- roguh's vis configuration
 
 -- TODO simple version of https://github.com/rhysd/committia.vim/tree/master/autoload ?
--- TODO autoreload on changes??? (IMPORTANT)
 
 
 -- Load standard vis module, providing parts of the Lua API
@@ -39,8 +38,7 @@ vis.events.subscribe(vis.events.INIT, function(win)
     end, "Insert 8601 UTC timestamp with seconds")
 
     -- The famous ctrl-P for finding files
-    -- Process color codes with --ansi. This slows down fzf, but I can't seem to get rid of the color codes in the output from ag/somewhereelse
-    vis:map(vis.modes.NORMAL, '<C-p>', ':fzf --ansi<Enter>')
+    vis:map(vis.modes.NORMAL, '<C-p>', ':fzf<Enter>')
 
     -- Paste from system clipboard with vis-clipboard
     -- vis:map(vis.modes.NORMAL, '<C-v>', '"+p')
@@ -74,6 +72,32 @@ vis.events.subscribe(vis.events.WIN_OPEN, function(win)
     local lang = 'en_US'
     vis:command('set spelllang ' .. lang)
     vis:info('Spellchecking language is now ' .. lang .. '. F7 to activate; Ctrl-W W for sugggestions.')
+end)
+
+vis_autoreload = {}
+vis_autoreload.timer = vis:communicate('periodic-autoreload', 'exec sh -c "while sleep 2 && echo; do :; done"')
+
+vis.events.subscribe(vis.events.PROCESS_RESPONSE, function(name)
+    local win = vis.win
+    if name ~= 'periodic-autoreload' or not win or vis.mode ~= vis.modes.NORMAL then return end
+    if not win.file.path or win.file.modified then return end
+
+    local disk  = io.open(win.file.path, 'rb')
+    if not disk then return end
+
+    -- Skip files over 1MB
+    if disk:seek('end') > 1 * 1024 * 1024 then disk:close() return end
+    disk:seek('set')
+
+    local text = disk:read('*a')
+    disk:close()
+    if not text or text == win.file:content(0, win.file.size) then return end
+
+    local pos = win.selection.pos or 0
+    if vis:command('e') then
+        win.selection.pos = math.min(pos, win.file.size)
+        vis:info("Reloaded after changes detected " .. win.file.name)
+    end
 end)
 
 vis.events.subscribe(vis.events.INIT, function()
