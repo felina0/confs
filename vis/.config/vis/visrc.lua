@@ -39,6 +39,8 @@ vis.events.subscribe(vis.events.INIT, function(win)
 
     -- The famous ctrl-P for finding files
     vis:map(vis.modes.NORMAL, '<C-p>', ':fzf<Enter>')
+    -- Search text in files
+    vis:map(vis.modes.NORMAL, '<C-f>', ':grep<Enter>')
 
     -- Paste from system clipboard with vis-clipboard
     -- vis:map(vis.modes.NORMAL, '<C-v>', '"+p')
@@ -61,9 +63,6 @@ vis.events.subscribe(vis.events.WIN_OPEN, function(win)
     -- TODO only ignore case if search string is all lowercase
     vis:command('set ignorecase on')
 
-    -- vis:command('set show-newlines')
-    vis:command('set show-tabs')
-    vis:command('set show-eof')
     -- Python formatting settings
     vis:command('set colorcolumn 79')
     vis:command('set tabwidth 4')
@@ -71,7 +70,7 @@ vis.events.subscribe(vis.events.WIN_OPEN, function(win)
 
     local lang = 'en_US'
     vis:command('set spelllang ' .. lang)
-    vis:info('Spellchecking language is now ' .. lang .. '. F7 to activate; Ctrl-W W for sugggestions.')
+    --vis:info('Spellchecking language is now ' .. lang .. '. F7 to activate; Ctrl-W W for sugggestions.')
 end)
 
 vis_autoreload = {}
@@ -102,6 +101,7 @@ end)
 
 vis.events.subscribe(vis.events.INIT, function()
     -- Load plugins with require(), download if necessary
+    cursor_pos = require_if_exists('https://github.com/erf/vis-cursors', 'vis-cursors') or {}
     lint = require_if_exists('https://github.com/rnpnr/vis-lint', 'vis-lint') or {}
     backup = require_if_exists('https://github.com/roguh/vis-backup', 'vis-backup', 'backup') or {}
     shebang = require_if_exists('https://github.com/e-zk/vis-shebang', 'vis-shebang') or {}
@@ -135,6 +135,17 @@ vis.events.subscribe(vis.events.INIT, function()
 
 end)
 
+vis.events.subscribe(vis.events.WIN_OPEN, function(win)
+	if not cursor_pos then return end
+	cursors = cursor_pos.read()
+	local path = cursor_pos.path_of(win)
+	local pos = path and cursors[path]
+	if pos then
+		win.selection.pos = pos
+		vis:feedkeys("zz")
+	end
+end)
+
 function file_exists(name)
    local fileobj = io.open(name, "r")
    if fileobj ~= nil
@@ -142,6 +153,23 @@ function file_exists(name)
    else return false
    end
 end
+
+-- Search file contents, open the match at its line
+vis:command_register('grep', function()
+    local pipe = io.popen([[ag --nocolor --nogroup --hidden --ignore .git . | \
+        fzf --delimiter : --nth 3.. --header 'ENTER open at line' \
+            --preview 'vat {1}' --preview-window '+{2}-/2']])
+    local path, line = (pipe:read('*l') or ''):match('^(.-):(%d+):')
+    pipe:close()
+    if path then
+        -- :e refuses to drop unsaved edits, so split instead
+        local open = vis.win.file.modified and 'split' or 'e'
+        vis:command(string.format("%s '%s'", open, path))
+        vis.win.selection:to(tonumber(line), 1)
+    end
+    vis:feedkeys('<vis-redraw>')
+    return true
+end, 'Search file contents with fzf')
 
 -- Copied with love from
 -- https://git.sr.ht/~mcepl/vis-fzf-open/tree/master/item/init.lua
@@ -357,3 +385,4 @@ end)
 -- > and < in VISUAL modify indentation
 
 -- Ctrl-n C-n is TAB for autocomplete
+
