@@ -122,7 +122,7 @@ end
 -- Copied with love from
 -- https://git.sr.ht/~mcepl/vis-fzf-open/tree/master/item/init.lua
 fzf_config = {}
-fzf_config.fzf_path = "fzf"
+fzf_config.fzf_path = [[FZF_DEFAULT_COMMAND='ag -l --nocolor --hidden --ignore .git -g ""' fzf]]
 fzf_config.fzf_args = "--preview 'vat {+}'"
 fzf_config.default_terminal = "kitty"
 
@@ -157,7 +157,7 @@ vis:command_register("fzf", function(argv, force, win, selection, range)
 
         if     output[1] == 'ctrl-s' then action = 'split'
         elseif output[1] == 'ctrl-v' then action = 'vsplit'
-        elseif output[1] == 'ctrl-n' then launch = 'setsid -f kitty -e vis '
+        elseif output[1] == 'ctrl-n' then launch = 'setsid -f ' .. fzf_config.default_terminal .. ' -e vis '
         -- Kitty prompts me because it doesn't know the real password
         elseif output[1] == 'ctrl-t' then launch = 'kitten @ --password=vis-fzf launch --type=tab --cwd "$PWD" vis '
         end

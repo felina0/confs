@@ -1,8 +1,6 @@
 # Felina A. Rivera's FISH config
 set START_TIME (date +%s.%N)
 
-# Dependencies for fzf plugin are: fzf, fd, optional bat
-
 function debug
   false && status is-interactive && [ "$PWD" = "$HOME" ] && echo "$FISH_LOGO $(date +%s.%N) $argv"
 end
@@ -185,7 +183,7 @@ function n --description "call nushell inline"
 end
 
 # Have fzf use ag to find files
-set_global FZF_DEFAULT_COMMAND 'ag -l --path-to-ignore .gitignore --nocolor --hidden -g ""'
+set_global FZF_DEFAULT_COMMAND 'ag -l --nocolor --hidden --ignore .git -g ""'
 set_global FZF_CTRL_T_COMMAND "$FZF_DEFAULT_COMMAND"
 set_global FZF_DEFAULT_OPTS "--preview-window border-none"
 command -v vat > /dev/null && set_global fzf_preview_file_cmd cat || set_global fzf_preview_file_cmd vat
