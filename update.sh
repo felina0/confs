@@ -239,6 +239,7 @@ copy_confs_for cli \
 copy_confs_for conky bin/conky.sh .conkyrc.d/
 
 copy_confs_for dunst .config/dunst/dunstrc bin/dunst.sh
+copy_confs_for rofi .config/rofi/config.rasi .config/rofi/gtk-colors.rasi
 
 copy_confs_for emacs.d .emacs.d/init.el .emacs.d/ui.el
 
