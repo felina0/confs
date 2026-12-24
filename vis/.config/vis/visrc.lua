@@ -1,14 +1,6 @@
 -- ROGUH's vis configuration
--- ROGUH's vis configuration
--- ROGUH's vis configuration
--- ROGUH's vis configuration
--- ROGUH's vis configuration
--- ROGUH's vis configuration
 
--- TODO ranger file browser or alternative
 -- TODO simple version of https://github.com/rhysd/committia.vim/tree/master/autoload ?
--- TODO rainbow indentation?
--- TODO org-mode hierarchy support? navigate to next level, create new level, etc
 -- TODO autoreload on changes??? (IMPORTANT)
 
 
@@ -131,19 +123,23 @@ end
 -- https://git.sr.ht/~mcepl/vis-fzf-open/tree/master/item/init.lua
 fzf_config = {}
 fzf_config.fzf_path = "fzf"
-fzf_config.fzf_args = ""
+fzf_config.fzf_args = "--preview 'vat {+}'"
+fzf_config.default_terminal = "kitty"
 
 -- Use ctrl-s or ctrl-v to open the chosen file in a (v)split window
+-- Use ctrl-n for a new terminal or ctrl-t for a new kitty tab
 vis:command_register("fzf", function(argv, force, win, selection, range)
+    local in_kitty = os.getenv("KITTY_WINDOW_ID")
     local command = string.gsub([[
             $fzf_path \
-                --header="Enter:edit,^s:split,^v:vsplit" \
-                --expect="ctrl-s,ctrl-v" \
+                --header="ENTER open  CTRL-s split  CTRL-v vsplit  CTRL-n$kitty_help" \
+                --expect="ctrl-s,ctrl-v,ctrl-n,ctrl-t" \
                 $fzf_args $args
         ]],
         '%$([%w_]+)', {
             fzf_path=fzf_config.fzf_path,
             fzf_args=fzf_config.fzf_args,
+            kitty_help=in_kitty and "  CTRL-t kitty tab" or "",
             args=table.concat(argv, " ")
         }
     )
@@ -157,12 +153,23 @@ vis:command_register("fzf", function(argv, force, win, selection, range)
 
     if status == 0 then
         local action = 'e'
+        local launch
 
         if     output[1] == 'ctrl-s' then action = 'split'
         elseif output[1] == 'ctrl-v' then action = 'vsplit'
+        elseif output[1] == 'ctrl-n' then launch = 'setsid -f kitty -e vis '
+        -- Kitty prompts me because it doesn't know the real password
+        elseif output[1] == 'ctrl-t' then launch = 'kitten @ --password=vis-fzf launch --type=tab --cwd "$PWD" vis '
         end
 
-        vis:feedkeys(string.format(":%s '%s'<Enter>", action, output[2]))
+        if launch then
+            local path = "'" .. output[2]:gsub("'", "'\\''") .. "'" -- escape-hell
+            if not os.execute(launch .. path .. ' >/dev/null 2>&1') then
+                vis:info('fzf-open: failed to run ' .. launch .. ' SELECTED_FILE')
+            end
+        else
+            vis:feedkeys(string.format(":%s '%s'<Enter>", action, output[2]))
+        end
     elseif status == 1 then
         vis:info(
             string.format(
