@@ -1,0 +1,7 @@
+extends: existence
+message: "Say what it is. Drop the 'not X, it's Y' in '%s'."
+level: error
+ignorecase: true
+tokens:
+  - "(?:isn|aren|wasn)(?:'|’)t (?:just |only |merely )?[^.,;]{1,40}[,;] (?:it|they|that)(?:'|’)(?:s|re)"
+  - "not (?:just|only|merely) [^.,;]{1,40}[,;] (?:but|it)"

@@ -1,0 +1,10 @@
+extends: existence
+message: "Remove '%s': no em dashes, arrows, box drawing or emoji."
+level: error
+nonword: true
+tokens:
+  - '—'
+  - ' – '
+  - '[←-⇿➔-➾]'
+  - '[─-╿]'
+  - '[🌀-🫿☀-➓]'

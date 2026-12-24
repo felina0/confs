@@ -1,0 +1,23 @@
+extends: existence
+message: "Cut or replace the stock phrase '%s'."
+level: error
+ignorecase: true
+tokens:
+  - pivotal
+  - serves as
+  - testament
+  - delv(?:e|es|ing)
+  - boasts
+  - underscores
+  - "it(?:'|’)s (?:important|worth) (?:to note|noting)"
+  - "here(?:'|’)s the thing"
+  - best practices suggest
+  - robust
+  - seamless(?:ly)?
+  - leverag(?:e|es|ing)
+  - great question
+  - "you(?:'|’)re (?:absolutely )?right"
+  - happy to help
+  - hope this helps
+  - let me know if
+  - "in (?:summary|conclusion)"

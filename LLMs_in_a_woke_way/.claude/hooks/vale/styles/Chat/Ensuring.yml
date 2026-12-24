@@ -1,0 +1,7 @@
+extends: existence
+message: "Drop the trailing '%s'."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - ', (?:ensuring|highlighting|underscoring|showcasing) '
