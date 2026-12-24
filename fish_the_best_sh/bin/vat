@@ -1,7 +1,10 @@
 #!/bin/sh
 # Overcomplicated version of `cat` or `bat`
 
-for FILE in $@; do
+MAX_BYTES=256
+MAX_LINES=16
+
+for FILE in "$@"; do
 
 ### Print mime type and mime encoding
 MIME_INFO="$(file --mime --brief "$FILE")"
@@ -29,13 +32,11 @@ command -v viu > /dev/null \
     && viu --static --width 40 "$FILE"
 
 ### Preview contents with hexdump for binary files, and cat for all others
-MAX_BYTES=10000
-MAX_LINES=1000
 echo "$MIME_INFO" | grep -q "binary$" \
     && hexdump --one-byte-hex --one-byte-char --length "$MAX_BYTES" "$FILE" \
     || ( command -v bat > /dev/null \
-        && bat --paging never --color always --decorations never --number --line-range ":$MAX_LINES" "$FILE" \
-        || cat "$FILE" | head -n "$MAX_LINES" \
+        && bat --paging never --color always --number --line-range ":$MAX_LINES" --line-range "-$MAX_LINES:" "$FILE" \
+        || (cat "$FILE" | head -n "$MAX_LINES" ; cat "$FILE" | tail -n "$MAX_LINES") \
         )
 
 done
