@@ -13,7 +13,6 @@ _backup_game() {
   NAME="$3"
   PUBLISHED_YEAR="$4"
   if [ -d "$SRC" ] && ! diff -qr "$SRC" "$PREV/$DEST" ; then
-    echo "Game backup: $NAME ($PUBLISHED_YEAR) from $SRC"
     rsync $RSYNC_OPTS "$SRC/" "$ROOT/$DEST"
   fi
 }

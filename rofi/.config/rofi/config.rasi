@@ -1,1 +1,9 @@
 @import "gtk-colors.rasi"
+
+* {
+    border-radius: 7;
+}
+
+window {
+    padding: 48px;
+}

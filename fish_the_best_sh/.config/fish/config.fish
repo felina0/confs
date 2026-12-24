@@ -190,6 +190,9 @@ command -v vat > /dev/null && set_global fzf_preview_file_cmd cat || set_global 
 set fzf_fd_opts --hidden --exclude=.git  # list hidden files when searching with ctrl-p
 debug Set fzf options
 
+function ummmmmmmmmm
+    ag --nocolor --nogroup --hidden --ignore .git . | fzf --header 'Search any string' --preview 'vat {1}' --preview-window '+{2}-/2' --delimiter :
+end
 if status is-interactive
   command -v xset > /dev/null && [ -n "$DISPLAY" ] && xset r rate 180 80
   debug Set keyboard rate
@@ -198,6 +201,7 @@ if status is-interactive
     # ctrl-p to find files with fzf, ctrl-f to autocomplete a command with fish
     bind \cp _fzf_search_directory
     bind \cf forward-char
+    bind \cg ummmmmmmmmm
   end
 
   command -v starship > /dev/null && starship init fish | source

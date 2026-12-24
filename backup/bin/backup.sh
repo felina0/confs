@@ -1,6 +1,4 @@
 #!/bin/bash
-set -x
-
 if command -v pacman > /dev/null; then
     backup-this-pacman-machine.sh
 elif command -v dnf > /dev/null; then
@@ -9,7 +7,7 @@ elif command -v apt > /dev/null; then
     backup-this-apt-machine.sh
 fi
 
-if command -v backup-games.sh; then
+if command -v backup-games.sh > /dev/null; then
     backup-games.sh
 fi
 
