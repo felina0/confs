@@ -1,7 +1,7 @@
 #!/bin/sh
 # Overcomplicated version of `cat` or `bat`
 
-FILE="$1"
+for FILE in $@; do
 
 ### Print mime type and mime encoding
 MIME_INFO="$(file --mime --brief "$FILE")"
@@ -34,6 +34,8 @@ MAX_LINES=1000
 echo "$MIME_INFO" | grep -q "binary$" \
     && hexdump --one-byte-hex --one-byte-char --length "$MAX_BYTES" "$FILE" \
     || ( command -v bat > /dev/null \
-        && bat --color always --decorations never --number --line-range ":$MAX_LINES" "$FILE" \
+        && bat --paging never --color always --decorations never --number --line-range ":$MAX_LINES" "$FILE" \
         || cat "$FILE" | head -n "$MAX_LINES" \
         )
+
+done
