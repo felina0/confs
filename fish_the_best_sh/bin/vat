@@ -1,8 +1,12 @@
 #!/bin/sh
 # Overcomplicated version of `cat` or `bat`
 
+# TODO automeasure terminal size for hexdump and max data
+# TODO print start, middle, and end of file
 MAX_BYTES=256
-MAX_LINES=16
+MAX_LINES=32  # Only applies if `bat` is installed and supports this
+
+BAT_COMMAND="$(command -v bat 2>&1 >/dev/null && echo bat || echo batcat)"
 
 for FILE in "$@"; do
 
@@ -19,7 +23,7 @@ echo "$MIME_INFO" | grep -q "binary$" \
     || echo "$(cat "$FILE" | bash -c "$WC") char byte word line" 
 
 ### Print filename, show escaped version if any unusual characters
-ESCAPED="$(printf "%q\n" "$FILE")"
+ESCAPED="$(printf "%q\n" "$FILE" 2>/dev/null || echo "$FILE")"
 test "$ESCAPED" = "$FILE" || echo "$ESCAPED"
 echo "$FILE"
 
@@ -31,12 +35,15 @@ command -v viu > /dev/null \
     && echo "$MIME_INFO" | grep -q '^image/' \
     && viu --static --width 40 "$FILE"
 
-### Preview contents with hexdump for binary files, and cat for all others
+### Preview contents with hexdump for binary files, and bat or cat for all others
+# Print start and end of text files with bat, or entire file with bat, or entire file with cat
 echo "$MIME_INFO" | grep -q "binary$" \
-    && hexdump --one-byte-hex --one-byte-char --length "$MAX_BYTES" "$FILE" \
-    || ( command -v bat > /dev/null \
-        && bat --paging never --color always --number --line-range ":$MAX_LINES" --line-range "-$MAX_LINES:" "$FILE" \
-        || (cat "$FILE" | head -n "$MAX_LINES" ; cat "$FILE" | tail -n "$MAX_LINES") \
-        )
+    && hexdump --one-byte-hex --one-byte-char --length "$MAX_BYTES" -- "$FILE" \
+    || ( command -v "$BAT_COMMAND" > /dev/null \
+      && (
+        "$BAT_COMMAND" --paging never --color always --number "--line-range=:$MAX_LINES" "--line-range=-$MAX_LINES:" "$FILE" \
+        || "$BAT_COMMAND" --paging never --color always --number "$FILE" ) \
+      || (cat -- "$FILE") \
+    )
 
 done
