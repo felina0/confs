@@ -136,7 +136,7 @@ vis.events.subscribe(vis.events.INIT, function()
 end)
 
 vis.events.subscribe(vis.events.WIN_OPEN, function(win)
-	if not cursor_pos then return end
+	if not cursor_pos or not cursor_pos.read then return end
 	cursors = cursor_pos.read()
 	local path = cursor_pos.path_of(win)
 	local pos = path and cursors[path]
