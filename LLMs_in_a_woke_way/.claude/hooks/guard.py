@@ -19,7 +19,7 @@ HOME = os.path.realpath(os.environ["HOME"])
 HOME_DIRS = [HOME, "/home/agent", "/home/roguh"]
 PROJECT = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
 CLAUDE = f"{HOME}/.claude"
-GRANT = f"{CLAUDE}/hooks/state/persist-grant"
+GRANT = f"{CLAUDE}/persist-guard.py-grant"
 GRANT_SECONDS = 600
 
 # Copied verbatim from the owner's list. Missing folders stay listed on purpose.
@@ -40,7 +40,7 @@ HARDLINK_SKIP = {f"{HOME}/.cache", f"{HOME}/.local/share"}
 SECRET_FILE = re.compile(
     r"(^|/)(\.env(\.(?!example|sample|template)[\w.-]+)?|\.netrc|\.npmrc|\.pypirc|\.git-credentials"
     r"|id_(rsa|dsa|ecdsa|ed25519)[^/]*|[^/]*\.(pem|key|p12|pfx|kdbx|jks|creds|nk)"
-    r"|credentials(\.\w+)?|secrets?\.(ya?ml|json|toml|env|txt)|\.(aws|kube|docker|azure)(/.*)?)$", re.I)
+    r"|[^/]*credentials(\.\w+)?|secrets?\.(ya?ml|json|toml|env|txt)|\.(aws|kube|docker|azure)(/.*)?)$", re.I)
 SECRET_VAR = re.compile(r"\$\{?\w*(TOKEN|SECRET|PASSWORD|PASSWD|API_?KEY|CREDENTIAL)", re.I)
 SECRET_CMD = set("pass gopass gpg gpg2 secret-tool op bw vault keyctl ssh-add ssh-keygen "
                  "age sops printenv sudo su doas pkexec".split())

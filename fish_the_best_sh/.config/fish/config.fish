@@ -38,12 +38,14 @@ abbr emc 'emacsclient -nw --alternate-editor=""'
 abbr z 'zeditor $(projectroot.sh)'
 abbr rsync 'rsync -rh --info=progress2'
 abbr nats 'docker run -v $HOME:$HOME --net host natsio/nats-box:latest nats --creds='
+
 alias sbx-pf-box-running 'test "$(sbx daemon status --json | jq -r .status)" = "running" && sbx ls | grep pf-box'
+# sbx secret set github --sandbox pf-box -t "$(gh auth token)"
 abbr claude 'sbx-pf-box-running || sbx run -d --name pf-box \
         --kit ~/.claude/sbx-kits/vale claude ~/pf \
         ~/.claude/hooks:/home/agent/.claude/hooks:ro \
         ~/.claude/settings.json:/home/agent/host-settings.json:ro ;
-  sbx exec -it -w . pf-box claude --settings /home/agent/host-settings.json'
+  sbx exec -it -w "$PWD" pf-box claude --add-dir ~/pf --settings /home/agent/host-settings.json'
 
 # Python and Scientific commands
 abbr py python3
