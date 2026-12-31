@@ -16,6 +16,7 @@ import sys
 import time
 
 HOME = os.path.realpath(os.environ["HOME"])
+HOME_DIRS = [HOME, "/home/agent", "/home/roguh"]
 PROJECT = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
 CLAUDE = f"{HOME}/.claude"
 GRANT = f"{CLAUDE}/hooks/state/persist-grant"
@@ -23,14 +24,14 @@ GRANT_SECONDS = 600
 
 # Copied verbatim from the owner's list. Missing folders stay listed on purpose.
 PRIVATE_NAME = re.compile(r"(?<![\w-])\.(ssh|gnupg|password-store)\b|tlatla", re.I)
-PRIVATE = [f"{HOME}/{p}" for p in (
+PRIVATE = [f"{home_}/{p}" for home_ in HOME_DIRS for p in (
     "sync", "Dropbox", ".gnupg", ".ssh", ".claude", ".claude.json", ".mozilla",
     ".password-store", "private", ".local/", ".config", ".cache",
     ".local/share", ".pki")]
+WORK = [PROJECT] + [f"{home_}/{p}" for home_ in HOME_DIRS for p in ["src", "pf"]]
 # Claude's own working files, inside ~/.claude.
 CLAUDE_OK = re.compile(re.escape(CLAUDE) + r"/(CLAUDE\.md$|(plugins|skills|hooks|plans)(/|$)"
                        r"|projects/[^/]+/(memory|[^/]+/tool-results)(/|$))")
-WORK = [PROJECT, f"{HOME}/src", f"{HOME}/pf"]
 SCRATCH = f"/tmp/claude-{os.getuid()}"
 DEV_OK = {"/dev/null", "/dev/stdin", "/dev/stdout", "/dev/stderr", "/dev/zero", "/dev/urandom"}
 # uv and pnpm hardlink packages out of these, so a match there means nothing.
@@ -140,7 +141,7 @@ def check_path(raw, cwd, prog=""):
 def check_resolved(p, prog):
     if p in DEV_OK or p.startswith("/dev/fd") or (inside(p, SCRATCH) and not inside(p, HOME)):
         return
-    if not inside(p, HOME):
+    if not any(inside(p, home_) for home_ in HOME_DIRS):
         top = "/" + p.split("/")[1]
         # A top folder that does not exist is a regex or a URL, not a path.
         if os.path.lexists(top) and not HOME.startswith(p.rstrip("/") + "/"):

@@ -1,0 +1,27 @@
+# syntax=docker/sandbox-kit:3
+# Mixin: layers the vale binary onto any workload. No entrypoint; run `vale`
+# from the shell.
+schemaVersion: "3"
+kind: mixin
+displayName: Vale (mixin)
+description: "Installs vale prose linter. Layer onto a shell base and run `vale`."
+version: "${{ kit.args.version }}"
+licenses: ["MIT"]
+provides: ["vale@${{ kit.args.version }}"]
+
+args:
+  version:
+    default: "3.33.2"
+    pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+    description: Vale release to install.
+    buildArg: VALE_VERSION
+
+capabilities:
+  # MIGRATION NOTE: v2's install hook is now an image layer (vale.dockerfile).
+  # The hosts stay allowed at runtime, as in v2, e.g. for `vale sync`.
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - "github.com"
+          - "githubusercontent.com"
