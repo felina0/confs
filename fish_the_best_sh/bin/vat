@@ -25,7 +25,7 @@ echo "$MIME_INFO" | grep -q "binary$" \
 ### Print filename, show escaped version if any unusual characters
 # Either use built-in printf %q or python (2 or 3) to escape FILE name
 ESCAPED="$(printf "%q\n" "$FILE" 2>/dev/null \
-  || python -c 'import shlex,sys;print(shlex.quote(sys.stdin.read()))' 2>/dev/null
+  || python -c 'import shlex,sys;print(shlex.quote(sys.stdin.read()))' 2>/dev/null \
   || echo "$FILE")"
 test "$ESCAPED" = "$FILE" || echo "$ESCAPED"
 echo "$FILE"
